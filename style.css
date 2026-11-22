@@ -257,3 +257,83 @@ details p {
     padding-top: 8px;
     font-size: 15px;
 }
+
+/* =========================================
+   10. Startseite: Meine Geschichte
+   ========================================= */
+.geschichte {
+    display: flex;       /* Foto und Text nebeneinander */
+    gap: 96px;
+    align-items: center; /* vertikal mittig */
+}
+
+/* beide Teile (Foto und Text) gleich breit */
+.geschichte > * {
+    flex: 1;
+    min-width: 0; /* NEU: darf schmaler werden als der Inhalt */
+}
+.geschichte img {
+    border-radius: 28px;
+}
+
+/* --- Fakten (auch auf "Über mich" verwendet) --- */
+.fakten {
+    display: flex;      /* nebeneinander */
+    gap: 24px;
+    margin-top: 40px;
+    padding: 0;         /* Standard-Einzug der Liste entfernen */
+    list-style: none;   /* keine Aufzählungspunkte */
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.fakten li {
+    flex: 1;            /* alle gleich breit */
+    border-top: 1px solid var(--flaeche);
+    padding-top: 16px;
+}
+
+/* die grosse Zahl oben */
+.fakten span {
+    display: block;     /* eigene Zeile */
+    font-size: 40px;
+    font-weight: 300;
+}
+
+/* =========================================
+   11. Startseite: Galerie-Vorschau
+   ========================================= */
+.teaser {
+    background: var(--flaeche);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 Spalten */
+    gap: 24px;
+}
+
+.teaser .label {
+    grid-column: span 4; /* ganze Breite */
+}
+
+.teaser h2 {
+    grid-column: span 3; /* Titel über 3 Spalten, Button in der 4. */
+}
+
+.teaser .button {
+    justify-self: end;   /* Button ganz rechts */
+    align-self: center;  /* vertikal mittig zum Titel */
+}
+
+/* alle Bilder gleich gross, als Negativ */
+.teaser img {
+    aspect-ratio: 3 / 2;  /* Seitenverhältnis wie ein Kleinbild-Negativ */
+    object-fit: cover;    /* zuschneiden statt verzerren */
+    border-radius: 10px;
+    filter: invert(1);    /* Farben umkehren = Negativ */
+}
+
+figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
