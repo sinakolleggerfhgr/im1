@@ -261,16 +261,12 @@ details p {
 /* =========================================
    10. Startseite: Meine Geschichte
    ========================================= */
+/* Foto links, Text rechts: zwei gleich breite Spalten */
 .geschichte {
-    display: flex;       /* Foto und Text nebeneinander */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 96px;
     align-items: center; /* vertikal mittig */
-}
-
-/* beide Teile (Foto und Text) gleich breit */
-.geschichte > * {
-    flex: 1;
-    min-width: 0; /* NEU: darf schmaler werden als der Inhalt */
 }
 .geschichte img {
     border-radius: 28px;
