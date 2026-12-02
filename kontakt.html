@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Seite passt sich der Bildschirmbreite an-->
+    <!-- Seite passt sich der Bildschirmbreite an -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kontakt – Mein Lieblingsobjekt</title>
 
-    <!-- NEU: nur noch eine Schrift, Albert Sans, in den Stärken 300 bis 600 -->
+    <!-- nur eine Schrift, Albert Sans, in den Stärken 300 bis 600 -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&display=swap">
 
     <!-- Mein CSS und mein JS (defer = JS erst starten, wenn die Seite geladen ist) -->
@@ -17,12 +17,12 @@
 <body>
 <!-- Navigation: auf allen Seiten gleich -->
 <header>
-    <!-- NEU: Zusatztext im span, weil er kleiner und grau ist -->
+    <!-- Zusatztext im span, weil er kleiner und grau ist -->
     <a href="index.html" class="logo">AE-1 <span>Mein Augenblickfänger</span></a>
 
     <nav>
         <!-- aria-current="page" markiert die Seite, auf der ich gerade bin -->
-        <a href="index.html" >Kamera</a>
+        <a href="index.html">Kamera</a>
         <a href="galerie.html">Galerie</a>
         <a href="ueber-mich.html">Über mich</a>
         <a href="kontakt.html" aria-current="page">Kontakt</a>
@@ -33,37 +33,39 @@
 
 <main>
 
-    <!-- Einleitung -->
-    <section class="kontakt-intro">
-        <p class="label">Kontakt</p>
-        <h1>Ein Auftrag fürs Filmlabor</h1>
-        <p>Fragen zur AE-1, zu Filmen oder Lust auf einen gemeinsamen Fotospaziergang? Füll den Auftragszettel aus, ich melde mich.</p>
-        <p class="label">Direkt</p>
-        <!-- mailto: öffnet das E-Mail-Programm -->
-        <a href="mailto:deine@mail.ch">deine@mail.ch</a>
+    <!-- Kontakt: links Einleitung, rechts Formular -->
+    <section class="kontakt">
+
+        <!-- linke Spalte -->
+        <div>
+            <p class="label">Kontakt</p>
+            <h1>Ein Auftrag fürs Filmlabor</h1>
+            <p>Fragen zur AE-1, zu Filmen oder Lust auf einen gemeinsamen Fotospaziergang? Füll den Auftragszettel aus, ich melde mich.</p>
+        </div>
+
+        <!-- rechte Spalte: Formular, muss laut Aufgabe nicht wirklich senden -->
+        <form>
+            <p>Auftrag Nr. 0001 <span>Entwicklung & Fragen</span></p>
+
+            <!-- for="name" gehört zu id="name": Klick auf das Label setzt den Cursor ins Feld -->
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Vor- und Nachname" required>
+
+            <!-- type="email" prüft automatisch, ob ein @ drin ist -->
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" placeholder="sina@beispiel.ch" required>
+
+            <label for="betreff">Betreff</label>
+            <input id="betreff" name="betreff" type="text" placeholder="Frage zur Kamera">
+
+            <!-- textarea = mehrzeiliges Textfeld -->
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="5" placeholder="Was möchtest du mir sagen?" required></textarea>
+
+            <button class="button" type="submit">Auftrag abschicken →</button>
+        </form>
+
     </section>
-
-    <!-- Formular: muss laut Aufgabe nicht wirklich senden -->
-    <form>
-        <p>Auftrag Nr. 0001 <span>Entwicklung & Fragen</span></p>
-
-        <!-- for="name" gehört zu id="name": Klick auf das Label setzt den Cursor ins Feld -->
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" placeholder="Vor- und Nachname" required>
-
-        <!-- type="email" prüft automatisch, ob ein @ drin ist -->
-        <label for="email">E-Mail</label>
-        <input id="email" name="email" type="email" placeholder="sina@beispiel.ch" required>
-
-        <label for="betreff">Betreff</label>
-        <input id="betreff" name="betreff" type="text" placeholder="Frage zur Kamera">
-
-        <!-- textarea = mehrzeiliges Textfeld -->
-        <label for="nachricht">Nachricht</label>
-        <textarea id="nachricht" name="nachricht" rows="5" placeholder="Was möchtest du mir sagen?" required></textarea>
-
-        <button class="button" type="submit">Auftrag abschicken →</button>
-    </form>
 
 </main>
 

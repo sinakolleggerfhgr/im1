@@ -22,10 +22,15 @@
     --flaeche: #e8e3da;
     --text: #22211f;
     --akzent-text: #336a8f;
-    --glas: rgba(255, 255, 255, 0.55);
+    --glas: rgba(243, 240, 234, 0.7); /* Hintergrundfarbe f3f0ea, 70 % deckend */
     --glas-rand: rgba(255, 255, 255, 0.7);
 }
 
+/* hell: Pille leicht blau hinterlegt, damit sie sich abhebt */
+.hell #theme {
+    background: rgba(157, 196, 222, 0.25);
+    border-color: var(--akzent);
+}
 
 /* =========================================
    2. Grundeinstellungen
@@ -124,7 +129,13 @@ nav a[aria-current="page"]::after {
     content: "•";
     display: block;
     text-align: center;
-    color: var(--akzent);
+    color: var(--akzent-text); /* gleiches Blau wie der Text */
+}
+
+/* der Link der aktuellen Seite ist blau */
+nav a[aria-current="page"],
+nav a:hover {
+    color: var(--akzent-text);
 }
 
 /* =========================================
@@ -262,13 +273,21 @@ details p {
    10. Startseite: Meine Geschichte
    ========================================= */
 /* Foto links, Text rechts: zwei gleich breite Spalten */
-.geschichte {
+.geschichte,
+.ueber-mich,
+.kontakt {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 96px;
-    align-items: center; /* vertikal mittig */
+    align-items: start; /* oben */
+
+    /* nur bei "Meine Geschichte" vertikal mittig */
+    .geschichte {
+        align-items: center;
+    }
 }
-.geschichte img {
+.geschichte img,
+.ueber-mich img {
     border-radius: 28px;
 }
 
@@ -332,4 +351,205 @@ figcaption {
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
+}
+
+/* =========================================
+   12. Galerie
+   ========================================= */
+.intro {
+    padding-bottom: 48px;
+}
+
+/* Leiste: Zähler links, Buttons rechts */
+.werkzeuge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 120px 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--flaeche);
+    border-bottom: 1px solid var(--flaeche);
+}
+
+/* der Zähler schiebt die Buttons nach rechts */
+.werkzeuge p {
+    margin-right: auto;
+    font-size: 16px;
+}
+
+/* Raster: 4 Bilder pro Zeile */
+.fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px 24px;
+    margin: 0 120px 160px;
+}
+
+/* der Foto-Button soll nicht wie ein Button aussehen */
+.foto {
+    border: none;
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Negativ: Farben umgedreht. Jede Änderung dauert 10 Sekunden */
+.foto img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    filter: invert(1) sepia(0.8) saturate(1.5) brightness(0.5);
+    transition: filter 5s;
+}
+
+/* Entwickelt (Klasse kommt per JS): normales Foto */
+.entwickelt img {
+    filter: none;
+}
+
+/* Text rechts: vorher Hinweis, nachher Ort · Datum */
+.hinweis,
+.info {
+    float: right;
+}
+
+.info,
+.entwickelt .hinweis {
+    display: none;
+}
+
+.entwickelt .info {
+    display: inline;
+}
+
+/* =========================================
+   13. Über mich
+   ========================================= */
+
+/* beide Spalten gleich hoch (überschreibt "start" von oben) */
+.ueber-mich {
+    align-items: stretch;
+}
+
+/* Bild und Bildunterschrift untereinander */
+.ueber-mich figure {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bild füllt die ganze Höhe, die der Text vorgibt */
+.ueber-mich img {
+    flex: 1;           /* nimmt allen freien Platz in der Höhe */
+    height: 0;         /* eigene Höhe zählt nicht mit */
+    object-fit: cover; /* zuschneiden statt verzerren */
+}
+
+
+
+/* Absatz nach einem Absatz: Abstand dazwischen (gilt überall) */
+p + p {
+    margin-top: 20px;
+}
+
+/* Steckbrief: Wert normal, Beschriftung klein oben */
+.steckbrief {
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.steckbrief span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Impressum: graue Fläche, 3 Spalten */
+.impressum {
+    background: var(--flaeche);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px 64px;
+}
+
+.impressum h2 {
+    grid-column: span 3; /* Titel über alle 3 Spalten */
+}
+
+/* =========================================
+   14. Kontakt
+   ========================================= */
+form {
+    background: var(--flaeche);
+    border-radius: 28px;
+    padding: 40px;
+}
+
+/* Kopfzeile "Auftrag Nr. 0042 … Entwicklung & Fragen" */
+form > p {
+    display: flex;
+    justify-content: space-between; /* links und rechts aussen */
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+label {
+    display: block; /* eigene Zeile über dem Feld */
+    margin: 24px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+input,
+textarea {
+    width: 100%;             /* volle Breite */
+    padding: 20px;
+    border: none;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;           /* Schrift der Seite übernehmen */
+}
+
+form .button {
+    margin-top: 24px;
+}
+
+/* =========================================
+   15. Hell/Dunkel-Schalter
+   ========================================= */
+#theme {
+    align-self: flex-start; /* oben ausrichten wie der Menü-Text */
+    width: 76px;
+    height: 38px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--glas-rand);
+    background: var(--glas);
+    cursor: pointer;
+}
+
+/* der runde Knopf: blau mit Glühbirne */
+#theme::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--akzent) url("img/birne.svg") center / 16px no-repeat;
+    transition: transform 0.3s;
+}
+
+/* hell: Knopf rechts, mit Sonne */
+.hell #theme::after {
+    transform: translateX(36px);
+    background-image: url("img/sonne.svg");
 }
