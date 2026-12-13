@@ -13,8 +13,22 @@ document.querySelector('#theme').addEventListener('click', function () {
     localStorage.setItem('hell', istHell);
 });
 
+// ==========================================
+// Handy-Menü öffnen und schliessen
+// ==========================================
+document.querySelector('#menu').addEventListener('click', function () {
+    document.querySelector('header').classList.toggle('offen');
+});
 
-
+// ==========================================
+// Handy: Bedienelemente als Karten (alle offen)
+// ==========================================
+if (window.innerWidth <= 800) {
+    document.querySelectorAll('details').forEach(function (karte) {
+        karte.removeAttribute('name'); // sonst darf nur eines offen sein
+        karte.open = true;             // aufklappen
+    });
+}
 // ==========================================
 // Galerie: Bilder entwickeln
 // ==========================================
