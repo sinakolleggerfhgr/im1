@@ -7,9 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Canon AE-1</title>
 
-    <!--  nur noch eine Schrift, Albert Sans, in den Stärken 300 bis 600 -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&display=swap">
+    <!-- Albert Sans in den Stärken 300 bis 600 und 900 (fette Titel) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;900&display=swap">
 
     <!-- Mein CSS und mein JS (defer = JS erst starten, wenn die Seite geladen ist) -->
     <link rel="stylesheet" href="style.css">
@@ -19,7 +18,7 @@
 <!-- Navigation: auf allen Seiten gleich -->
 <header>
     <!-- Zusatztext im span, weil er kleiner und grau ist -->
-    <a href="index.html" class="logo">AE-1 <span>Mein Augenblickfänger</span></a>
+    <a href="index.html" class="logo">Canon AE-1</a>
 
     <nav>
         <!-- aria-current="page" markiert die Seite, auf der ich gerade bin -->
@@ -127,27 +126,35 @@
 
     <!-- Vorschau auf die Galerie -->
     <section class="teaser">
-        <!--  <p class="label">03 Die Galerie</p> -->
+        <p class="label">03 Die Galerie</p>
         <h2>16 Negative warten darauf, entwickelt zu werden.</h2>
-        <a href="galerie.html" class="button">Zur Galerie →</a> <!-- nach oben verschoben -->
+        <a href="galerie.html" class="button">Zur Galerie →</a>
 
-        <!-- figure = Bild mit Bildunterschrift (figcaption) -->
-        <figure>
-            <img src="img/bild_1.JPG" alt="">
-            <figcaption>Negativ 01</figcaption>
-        </figure>
-        <figure>
-            <img src="img/bild_2.JPG" alt="">
-            <figcaption>Negativ 02</figcaption>
-        </figure>
-        <figure>
-            <img src="img/bild_3.JPG" alt="">
-            <figcaption>Negativ 03</figcaption>
-        </figure>
-        <figure>
-            <img src="img/bild_4.JPG" alt="">
-            <figcaption>Negativ 04</figcaption>
-        </figure>
+        <!-- jedes Vorschaubild ist ein Link zur Galerie -->
+        <a href="galerie.html">
+            <figure>
+                <img src="img/bild_1.JPG" alt="">
+                <figcaption>Negativ 01</figcaption>
+            </figure>
+        </a>
+        <a href="galerie.html">
+            <figure>
+                <img src="img/bild_2.JPG" alt="">
+                <figcaption>Negativ 02</figcaption>
+            </figure>
+        </a>
+        <a href="galerie.html">
+            <figure>
+                <img src="img/bild_3.JPG" alt="">
+                <figcaption>Negativ 03</figcaption>
+            </figure>
+        </a>
+        <a href="galerie.html">
+            <figure>
+                <img src="img/bild_4.JPG" alt="">
+                <figcaption>Negativ 04</figcaption>
+            </figure>
+        </a>
     </section>
 
 </main>
