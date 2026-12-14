@@ -769,8 +769,7 @@ form .button {
         content: none;
     }
 
-    css
-        /* weniger Abstand zwischen Bild und Text, wenn untereinander */
+     /* weniger Abstand zwischen Bild und Text, wenn untereinander */
     .geschichte,
     .ueber-mich,
     .kontakt {
