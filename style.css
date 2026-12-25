@@ -43,6 +43,11 @@ body {
     color: var(--text);
 }
 
+html {
+    scroll-behavior: smooth; /* Sprunglinks gleiten statt springen */
+    scroll-padding-top: 80px; /* Ziel landet unter dem Sticky-Header, nicht dahinter */
+}
+
 img {
     max-width: 100%; /* Bild nie breiter als sein Platz */
     display: block; /* entfernt die kleine Lücke unter Bildern */
@@ -59,10 +64,12 @@ a {
 /* =========================================
    3. Schriften
    ========================================= */
+
 h1 {
     font-size: 120px;
-    font-weight: 700; /* Black (sehr fett) */
+    font-weight: 700; /* Bold (fett) */
     line-height: 1;
+    margin-bottom: 24px; /* Abstand Titel → Text, gleich wie h2 */
 }
 
 h2 {
@@ -81,6 +88,7 @@ h2 {
 }
 
 /* Einleitungstext direkt nach einem Titel: Abstand nach unten */
+h1 + p,
 h2 + p {
     margin-bottom: 40px;
 }
@@ -142,7 +150,7 @@ nav a:hover {
     font-weight: 500;
     text-decoration: none;
     cursor: pointer; /* Hand-Symbol beim Drüberfahren */
-    transition: transform 0.2s; /* NEU: Vergrössern weich statt ruckartig */
+    transition: transform 0.2s; /* Vergrössern weich statt ruckartig */
 }
 
 /* zweiter Button-Stil: Glas statt blau */
@@ -195,19 +203,38 @@ section {
    8. Startseite: Hero
    ========================================= */
 .hero {
-    padding-top: 40vh; /* 40 % der Bildschirmhöhe frei, Text sitzt unten */
-    /* zuerst ein dunkler Verlauf, darunter das Foto */
-    background: linear-gradient(rgba(13, 13, 13, 0.25), rgba(13, 13, 13, 0.85)),
-    url("img/hero.jpg") center / cover;
-    color: #ece8e1; /* immer helle Schrift, weil das Foto dunkel ist */
+    margin-top: -98px; /* Headerhöhe Desktop: Hero rutscht unter den Header */
+    min-height: 100svh; /* genau Bildschirmhöhe (svh = auch mit Handy-Browserleiste) */
+    display: flex;
+    flex-wrap: wrap; /* Elemente dürfen auf neue Zeilen umbrechen */
+    align-content: flex-end; /* alles unten im Hero */
+    color: #ece8e1; /* immer helle Schrift, weil das Video dunkel ist */
+    position: relative; /* Video und Verlauf richten sich nach der Section */
+    isolation: isolate; /* z-index -1 bleibt innerhalb der Section */
 }
 
-.hero .label {
-    color: var(--akzent); /* helles Blau, auch im hellen Modus */
+/* Video füllt die ganze Section, liegt hinter dem Text */
+.hero video {
+    position: absolute;
+    inset: 0; /* oben, rechts, unten, links = 0 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* füllt die Fläche, ohne sich zu verzerren */
+    z-index: -1;
+}
+
+/* dunkler Verlauf über dem Video, damit die Schrift lesbar bleibt */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(13, 13, 13, 0.25), rgba(13, 13, 13, 0.85));
+    z-index: -1;
 }
 
 .hero h1,
 .hero p {
+    width: 100%; /* Titel und Text je eine ganze Zeile, Buttons darunter nebeneinander */
     margin-bottom: 28px;
 }
 
@@ -227,11 +254,9 @@ section {
     grid-column: 1 / -1;
 }
 
-/* Kamerafoto auf grauer Fläche mit runden Ecken */
+/* Kamerafoto mit runden Ecken, füllt die ganze Fläche */
 #bedienelemente img {
-    background: var(--flaeche);
     border-radius: 28px;
-    padding: 40px;
 }
 
 /* --- Akkordeon --- */
@@ -335,10 +360,6 @@ details p {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 Spalten */
     gap: 24px;
-}
-
-.teaser .label {
-    grid-column: 1 / -1; /* ganze Breite */
 }
 
 .teaser h2 {
@@ -490,12 +511,16 @@ p + p {
 .impressum {
     background: var(--flaeche);
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* 2 Spalten → 2 × 2 Blöcke */
     gap: 24px 64px;
 }
 
 .impressum h2 {
     grid-column: 1 / -1; /* Titel über alle Spalten */
+}
+
+.impressum a {
+    overflow-wrap: anywhere; /* lange E-Mail darf umbrechen statt überzulaufen */
 }
 
 
@@ -545,7 +570,7 @@ form .button {
    15. Hell/Dunkel-Schalter und Menü-Button
    ========================================= */
 #theme {
-    align-self: center; /* oben ausrichten wie der Menü-Text */
+    align-self: center; /* vertikal mittig im Header */
     width: 76px;
     height: 38px;
     padding: 3px;
@@ -605,14 +630,20 @@ form .button {
     body {
         font-size: 15px;
     }
-
     h1 {
-        font-size: 44px;
+        font-size: 40px;
+        hyphens: auto; /* lange Wörter mit Bindestrich trennen (braucht lang="de") */
     }
 
     h2 {
         font-size: 28px;
+        hyphens: auto;
     }
+
+    .logo {
+        font-size: 22px;
+    }
+
 
     /* schmalere Ränder: 20 px statt 120 px */
     section {
@@ -621,11 +652,6 @@ form .button {
 
     header {
         padding: 16px 20px;
-    }
-
-    footer {
-        padding: 32px 20px;
-        flex-wrap: wrap;
     }
 
     .werkzeuge,
@@ -671,10 +697,14 @@ form .button {
         justify-self: stretch; /* ganze Breite */
         text-align: center;
     }
+    .hero {
+        margin-top: -77px; /* Headerhöhe Handy */
+    }
 
     /* Hero: Buttons untereinander, volle Breite */
     .hero .button {
-        display: block;
+        width: 100%; /* Buttons volle Breite, untereinander */
+        margin-right: 0; /* sonst 15 px breiter als der Bildschirm */
         text-align: center;
         margin-top: 12px;
     }
